@@ -1,0 +1,34 @@
+{
+  "name": "umrah-erp-desktop",
+  "productName": "Umrah ERP",
+  "version": "0.3.0",
+  "description": "Umrah agency ERP - desktop app",
+  "main": "main.js",
+  "author": "Umrah ERP",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.umrah.erp",
+    "productName": "Umrah ERP",
+    "files": ["main.js", "app/**/*"],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "artifactName": "UmrahERP-${version}-${target}.${ext}"
+  }
+}
